@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="195" viewBox="0 0 450 195" role="img" aria-label="GitHub Stats (public + private)">
+  <rect width="450" height="195" rx="4.5" fill="#1a1b27"/>
+  <text x="25" y="35" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="18" font-weight="600" fill="#70a5fd">GitHub Stats (public + private)</text>
+  <text x="25" y="66" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="14" font-weight="600" fill="#38bdae">Contributions (all time)</text>
+  <text x="425" y="66" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="14" font-weight="700" fill="#38bdae">3,959</text>
+  <text x="25" y="88" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="14" font-weight="600" fill="#38bdae">Contributions (last year)</text>
+  <text x="425" y="88" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="14" font-weight="700" fill="#38bdae">3,160</text>
+  <text x="25" y="110" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="14" font-weight="600" fill="#38bdae">Pull requests</text>
+  <text x="425" y="110" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="14" font-weight="700" fill="#38bdae">328</text>
+  <text x="25" y="132" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="14" font-weight="600" fill="#38bdae">Issues</text>
+  <text x="425" y="132" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="14" font-weight="700" fill="#38bdae">136</text>
+  <text x="25" y="154" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="14" font-weight="600" fill="#38bdae">Repositories</text>
+  <text x="425" y="154" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="14" font-weight="700" fill="#38bdae">317</text>
+  <text x="25" y="176" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="14" font-weight="600" fill="#38bdae">Organisations</text>
+  <text x="425" y="176" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="14" font-weight="700" fill="#38bdae">5</text>
+</svg>
