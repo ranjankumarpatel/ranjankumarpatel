@@ -15,7 +15,7 @@ const hanken = Hanken_Grotesk({
 export const metadata: Metadata = {
   title: "Ranjan Kumar Patel",
   description:
-    "VP, Technology at Think Talent. I lead the development, DevOps and QA teams and build full stack solutions across frontend, backend, AI, AWS and cybersecurity.",
+    "VP and Technology Leader at Think Talent. Rebuilding assessment for the AI era: 15 years of Leadership, Talent and Culture domain depth plus hands-on AI, DevOps and platform engineering.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

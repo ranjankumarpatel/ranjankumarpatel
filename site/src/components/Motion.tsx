@@ -108,7 +108,7 @@ export function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
       duration: 1.6,
       ease: "easeOut",
       onUpdate: (v) => {
-        if (ref.current) ref.current.textContent = `${Math.round(v)}${suffix}`;
+        if (ref.current) ref.current.textContent = `${Math.round(v).toLocaleString("en-US")}${suffix}`;
       },
     });
     return () => controls.stop();
@@ -116,7 +116,7 @@ export function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
 
   return (
     <span ref={ref}>
-      {to}
+      {to.toLocaleString("en-US")}
       {suffix}
     </span>
   );
@@ -150,7 +150,7 @@ export function CardGrid({
         >
           <motion.span
             aria-hidden="true"
-            className="absolute inset-y-0 left-0 w-0.5 origin-top bg-teal"
+            className="absolute inset-y-0 left-0 w-px origin-top bg-teal"
             variants={{
               hidden: { scaleY: 0 },
               show: { scaleY: 1, transition: { duration: 0.9, ease, delay: 0.15 } },

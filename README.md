@@ -1,7 +1,7 @@
 <!-- Header -->
 <p align="center">
   <a href="https://ranjankumarpatel.github.io/ranjankumarpatel/">
-    <img src="./assets/profile-banner.gif" width="100%" alt="Ranjan Kumar Patel. VP, Technology at Think Talent. I lead the development, DevOps and QA teams. I love building new things, and tech is a part of my life." />
+    <img src="./assets/profile-banner.gif" width="100%" alt="Ranjan Kumar Patel. VP and Technology Leader at Think Talent. Leadership, Talent, Culture. Rebuilding assessment for the AI era. Systems architect and transformation driver. 15 years of domain depth plus hands-on AI." />
   </a>
 </p>
 
@@ -16,24 +16,35 @@
 
 ## 👋 About Me
 
-**I am VP, Technology at [Think Talent](http://thinktalent.co). I lead the development, DevOps and QA teams. I love building new things, and tech is a part of my life.**
+**I'm Ranjan Kumar Patel, VP and Technology Leader at [Think Talent](http://thinktalent.co), an assessment and talent management firm I've helped build over 15 years. My domain is Leadership, Talent, and Culture.**
 
-I have been building technology for leadership and talent assessment for more than 15 years. Today I run technology at Think Talent as VP. The development team lead, the DevOps manager and the QA team lead report to me.
+I lead the technology team that is rebuilding traditional assessment solutions for the AI era. I'm a systems architect and transformation driver, not a pure developer. My work runs across Spring Boot backends, cloud infrastructure, AI-powered assessment workflows, QA automation, and security.
 
-I decide the architecture, set the direction for the teams and own what goes to production. I also stay hands-on. I build full stack solutions: the frontend, the backend, the data and the infrastructure they run on. In the last few years AI has become a big part of that work, and today it is at the centre of the products we build. I am actively involved in it every day, from running models on my own machine to fine-tuning them for a specific job.
+Our clients are enterprises making high-stakes talent decisions at scale, so what we ship has to be right, secure, and explainable.
 
-I am not looking for a job. This profile is here so that anyone who looks me up can see what I know and what I am working on.
+My edge is the combination: 15 years of assessment domain depth, plus hands-on AI, DevOps, and platform engineering capability. Most people have one side of that.
 
-🌐 **See the full picture on my website: [ranjankumarpatel.github.io/ranjankumarpatel](https://ranjankumarpatel.github.io/ranjankumarpatel/)**
+🌐 **The full picture, with the 3D skill map: [ranjankumarpatel.github.io/ranjankumarpatel](https://ranjankumarpatel.github.io/ranjankumarpatel/)**
 
 ```yaml
-role:        VP, Technology @ Think Talent
-reports:     [Development team lead, DevOps manager, QA team lead]
-experience:  15+ years in talent & assessment tech
-focus:       [technology leadership, full stack solutions, AI, cloud, DevOps, cybersecurity]
-clouds:      [AWS, Azure, Google Cloud]
-industries:  [BFSI, Energy, Manufacturing, Global Consumer Brands]
+role:        VP & Technology Leader @ Think Talent
+domain:      [Leadership, Talent, Culture]
+experience:  15 years in assessment and talent management
+works_as:    systems architect, transformation driver
+works_on:    [Spring Boot backends, cloud infra, AI assessment workflows, QA automation, security]
+clients:     enterprise-scale, high-stakes talent decisions
 ```
+
+---
+
+## 🎯 What I'm Working Towards
+
+| | Priority | What it means |
+|---|---|---|
+| 🧠 | **Redefine assessment in the AI era** | Turning Think Talent's core solutions into AI-native products. A chatbot bolted onto the old flow doesn't count. |
+| 🏢 | **AI transformation for enterprise** | Packaging 15 years of methodology and platform capability into an offer a large company can adopt end to end. |
+| ⚙️ | **Delivery that scales without me** | Systematising onboarding, execution and QA so the team runs projects end to end. My part becomes strategic, not operational. |
+| ✍️ | **Thought leadership at AI × Talent** | Specific, credible insight from someone who has actually built and deployed these systems. |
 
 ---
 
@@ -48,13 +59,18 @@ industries:  [BFSI, Energy, Manufacturing, Global Consumer Brands]
 
 ---
 
-## 🚀 What I'm Building
+## 📦 The Work You Can't See Here
 
-| | Initiative | Description |
-|---|---|---|
-| 🧠 | **AI in assessment** | Rebuilding our core assessment products around what AI models can do today. Adding a chatbot on top of the old flow was never going to be enough. |
-| 🏢 | **AI for enterprise talent teams** | Taking 15 years of assessment methods and turning them into solutions a large company can start using quickly. |
-| ⚙️ | **A team that runs without me** | Setting up onboarding, delivery and QA so the team can take a project from start to finish on its own. |
+Almost everything I build lives in private organisation repositories, so the public graphs on this page undercount it. Combined across those organisations:
+
+<p>
+  <img src="https://img.shields.io/badge/Organisations-5-3FB8D1?style=for-the-badge" alt="5 organisations" />
+  <img src="https://img.shields.io/badge/Repositories-260%2B-3FB8D1?style=for-the-badge" alt="260+ repositories" />
+  <img src="https://img.shields.io/badge/Active%20in%20the%20last%20year-190%2B-F0B45E?style=for-the-badge" alt="190+ repositories active in the last year" />
+  <img src="https://img.shields.io/badge/Contributions%20in%20the%20last%20year-3%2C100%2B-F0B45E?style=for-the-badge" alt="3,100+ contributions in the last year" />
+</p>
+
+The mix is Python, JavaScript and TypeScript, Java, Scala and Terraform: AI services, Spring Boot platforms, web frontends, data pipelines and infrastructure as code.
 
 ---
 
@@ -73,7 +89,7 @@ industries:  [BFSI, Energy, Manufacturing, Global Consumer Brands]
 
 **AI models and tools**
 
-I work with AI every day, hands-on. I run models locally, fine-tune them, and use the hosted ones. I pick whichever fits the job.
+I work with AI hands-on, every day. I run models locally, fine-tune them, and use the hosted ones. Whichever fits the job.
 
 <p>
   <img src="https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white" alt="Claude" />

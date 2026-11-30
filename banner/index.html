@@ -34,9 +34,9 @@
         color: var(--ink);
       }
       #stage,
-      #line-lead,
-      #line-build,
-      #line-stack {
+      #line-rebuild,
+      #line-architect,
+      #line-edge {
         position: absolute;
         inset: 0;
       }
@@ -46,10 +46,33 @@
         width: 1280px;
         height: 420px;
       }
+      #sky text {
+        font-family: var(--font-display);
+      }
+      #eyebrow {
+        position: absolute;
+        left: 76px;
+        top: 78px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--teal);
+        white-space: nowrap;
+      }
+      #eyebrow-rule {
+        display: block;
+        width: 34px;
+        height: 2px;
+        background: var(--amber);
+      }
       #name {
         position: absolute;
         left: 72px;
-        top: 100px;
+        top: 108px;
         font-size: 74px;
         font-weight: 700;
         line-height: 1.15;
@@ -64,18 +87,23 @@
       #role {
         position: absolute;
         left: 76px;
-        top: 204px;
-        font-size: 27px;
+        top: 212px;
+        font-size: 26px;
         font-weight: 400;
         color: var(--mute);
+        white-space: nowrap;
       }
       .line {
         position: absolute;
         left: 76px;
-        top: 268px;
+        top: 276px;
         font-size: 30px;
         font-weight: 700;
         white-space: nowrap;
+      }
+      .line span {
+        display: inline-block;
+        white-space: pre;
       }
       .line.amber {
         color: var(--amber);
@@ -95,31 +123,38 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="10.6"
+      data-duration="12"
       data-width="1280"
       data-height="420"
     >
-      <div id="stage" class="clip" data-start="0" data-duration="10.6" data-track-index="0">
+      <div id="stage" class="clip" data-start="0" data-duration="12" data-track-index="0">
         <svg id="sky" viewBox="0 0 1280 420" data-layout-ignore>
-          <g id="constellation">
-            <g id="edges" fill="none" stroke-linecap="round"></g>
-            <g id="dust"></g>
-            <g id="nodes"></g>
-            <g id="signals"></g>
+          <g id="dust"></g>
+          <g id="grid-edges" fill="none" stroke-linecap="round"></g>
+          <g id="net-edges" fill="none" stroke-linecap="round"></g>
+          <rect id="scan" x="0" y="62" width="2.5" height="296" fill="#f0b45e" opacity="0" />
+          <g id="nodes"></g>
+          <g id="signals"></g>
+          <g id="hub">
+            <circle id="hub-ring" cx="1010" cy="210" r="19" fill="none" stroke="#f0b45e" stroke-width="1.4" />
+            <circle id="hub-core" cx="1010" cy="210" r="13" fill="#f0b45e" />
+            <text x="1010" y="214.5" text-anchor="middle" font-size="13" font-weight="700" fill="#0b1d24">AI</text>
           </g>
+          <g id="labels" font-size="13.5" font-weight="500" fill="#b9e3ec" text-anchor="middle" stroke="#0b1d24" stroke-width="5" stroke-linejoin="round" paint-order="stroke"></g>
         </svg>
+        <p id="eyebrow"><span id="eyebrow-rule"></span><span id="eyebrow-text">VP &amp; Technology Leader · Think Talent</span></p>
         <h1 id="name" aria-label="Ranjan Kumar Patel"></h1>
-        <p id="role">VP, Technology at Think Talent</p>
+        <p id="role">Leadership · Talent · Culture</p>
       </div>
 
-      <div id="line-lead" class="clip" data-start="2" data-duration="2.9" data-track-index="1">
-        <p id="line-lead-text" class="line teal">I lead the development, DevOps and QA teams</p>
+      <div id="line-rebuild" class="clip" data-start="2.2" data-duration="3.1" data-track-index="1">
+        <p id="line-rebuild-text" class="line amber">Rebuilding assessment for the AI era</p>
       </div>
-      <div id="line-build" class="clip" data-start="4.9" data-duration="2.7" data-track-index="1">
-        <p id="line-build-text" class="line amber">I love to build full stack solutions myself</p>
+      <div id="line-architect" class="clip" data-start="5.3" data-duration="3" data-track-index="1">
+        <p id="line-architect-text" class="line teal">Systems architect. Transformation driver.</p>
       </div>
-      <div id="line-stack" class="clip" data-start="7.6" data-duration="3" data-track-index="1">
-        <p id="line-stack-text" class="line teal">AI, machine learning, AWS and security</p>
+      <div id="line-edge" class="clip" data-start="8.3" data-duration="3.7" data-track-index="1">
+        <p id="line-edge-text" class="line amber">15 years of domain depth + hands-on AI</p>
       </div>
 
       <div id="fade" data-layout-ignore></div>
@@ -143,143 +178,241 @@
         parent.appendChild(el);
         return el;
       };
+      const $ = (id) => document.getElementById(id);
 
-      // One cluster per skill group on the site. The first one (AI) is amber.
-      const sizes = [9, 5, 8, 5, 9, 5, 5, 3];
-      const cx = 1010;
-      const cy = 210;
-      const centers = sizes.map((_, i) => {
-        const a = (i / sizes.length) * Math.PI * 2 - Math.PI / 2;
-        return { x: cx + Math.cos(a) * 205, y: cy + Math.sin(a) * 128 };
+      const GRID = "#5f8792";
+      const TEAL = "#3fb8d1";
+      const AMBER = "#f0b45e";
+      const CX = 1010;
+      const CY = 210;
+      const COLS = 8;
+      const ROWS = 6;
+      const MORPH = 2.45; // the moment the form grid starts rewiring into a network
+
+      // Act 1: a rigid grid, the way a traditional assessment form looks.
+      const nodes = [];
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          nodes.push({ c, r, gx: CX - 196 + c * 56, gy: CY - 130 + r * 52 });
+        }
+      }
+
+      // Act 2: the same points regroup into six practice areas around an AI core.
+      const groups = ["Assessment", "Spring Boot", "Cloud", "QA automation", "Security", "DevOps"];
+      const centers = groups.map((_, i) => {
+        const a = (i / groups.length) * Math.PI * 2 - Math.PI / 2;
+        return { x: CX + Math.cos(a) * 165, y: CY + Math.sin(a) * 105 };
+      });
+      const per = nodes.length / groups.length;
+      const slice = (Math.PI * 2) / groups.length;
+      // Each grid point joins the group it is already nearest to by angle, so paths do not tangle.
+      [...nodes]
+        .map((n) => {
+          let a = Math.atan2(n.gy - CY, n.gx - CX) + Math.PI / 2 + slice / 2;
+          a = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          return { n, a };
+        })
+        .sort((p, q) => p.a - q.a)
+        .forEach(({ n }, i) => {
+          n.group = Math.floor(i / per);
+          n.slot = i % per;
+        });
+      groups.forEach((_, g) => {
+        const placed = [];
+        nodes
+          .filter((n) => n.group === g)
+          .forEach((n) => {
+            let x = 0;
+            let y = 0;
+            for (let tries = 0; tries < 40; tries++) {
+              const a = rand() * Math.PI * 2;
+              const d = 9 + rand() * 30;
+              x = centers[g].x + Math.cos(a) * d;
+              y = centers[g].y + Math.sin(a) * d * 0.78;
+              if (placed.every((p) => Math.hypot(p.x - x, p.y - y) > 14)) break;
+            }
+            placed.push({ x, y });
+            n.tx = x;
+            n.ty = y;
+            n.tr = 3 + rand() * 2.4;
+            n.at = MORPH + g * 0.06 + n.slot * 0.014;
+          });
       });
 
-      const edges = document.getElementById("edges");
-      const nodesG = document.getElementById("nodes");
-      const dustG = document.getElementById("dust");
-      const signalsG = document.getElementById("signals");
-      const edgeEls = [];
-      const nodeEls = [];
-
-      for (let k = 0; k < 150; k++) {
+      for (let k = 0; k < 140; k++) {
         make(
           "circle",
           {
-            cx: (560 + rand() * 720).toFixed(1),
+            cx: (600 + rand() * 680).toFixed(1),
             cy: (rand() * 420).toFixed(1),
             r: (0.6 + rand() * 1.1).toFixed(2),
             fill: "#b9e3ec",
-            opacity: (0.15 + rand() * 0.4).toFixed(2),
+            opacity: (0.12 + rand() * 0.34).toFixed(2),
           },
-          dustG,
+          $("dust"),
         );
       }
 
-      centers.forEach((c, i) => {
-        const n = centers[(i + 1) % centers.length];
-        edgeEls.push(
-          make("line", { x1: c.x, y1: c.y, x2: n.x, y2: n.y, stroke: "#b9e3ec", "stroke-width": 1, opacity: 0.28 }, edges),
-        );
+      const gridEdges = [];
+      nodes.forEach((n) => {
+        const right = nodes.find((m) => m.r === n.r && m.c === n.c + 1);
+        const down = nodes.find((m) => m.c === n.c && m.r === n.r + 1);
+        [right, down].forEach((m) => {
+          if (!m) return;
+          const el = make("line", { x1: n.gx, y1: n.gy, x2: m.gx, y2: m.gy, stroke: GRID, "stroke-width": 1, opacity: 0.42 }, $("grid-edges"));
+          gridEdges.push({ el, order: n.c + n.r, len: Math.hypot(m.gx - n.gx, m.gy - n.gy) });
+        });
       });
 
-      sizes.forEach((count, i) => {
-        const color = i === 0 ? "#f0b45e" : "#3fb8d1";
-        const pts = [];
-        for (let k = 0; k < count; k++) {
-          const a = rand() * Math.PI * 2;
-          const d = 14 + rand() * 40;
-          pts.push({ x: centers[i].x + Math.cos(a) * d, y: centers[i].y + Math.sin(a) * d * 0.8 });
-        }
-        pts.forEach((p, a) => {
-          const near = pts
-            .map((q, b) => ({ b, d: a === b ? Infinity : Math.hypot(p.x - q.x, p.y - q.y) }))
-            .sort((x, y) => x.d - y.d)
-            .slice(0, 2);
-          near.forEach(({ b, d }) => {
-            if (!isFinite(d)) return;
-            edgeEls.push(
-              make("line", { x1: p.x, y1: p.y, x2: pts[b].x, y2: pts[b].y, stroke: color, "stroke-width": 1.2, opacity: 0.55 }, edges),
-            );
+      // Network edges exist from the start (invisible) so their ends can ride the points as they move.
+      const netEdges = [];
+      const link = (a, b, stroke, opacity, width) => {
+        if (netEdges.some((e) => (e.a === a && e.b === b) || (e.a === b && e.b === a))) return;
+        const el = make("line", { x1: a.gx, y1: a.gy, x2: b.gx, y2: b.gy, stroke, "stroke-width": width, opacity: 0 }, $("net-edges"));
+        netEdges.push({ el, a, b, opacity });
+      };
+      const anchors = groups.map((_, g) =>
+        nodes.filter((n) => n.group === g).sort((p, q) => Math.hypot(p.tx - CX, p.ty - CY) - Math.hypot(q.tx - CX, q.ty - CY))[0],
+      );
+      groups.forEach((_, g) => {
+        const set = nodes.filter((n) => n.group === g);
+        set.forEach((n) => {
+          set
+            .filter((m) => m !== n)
+            .sort((p, q) => Math.hypot(p.tx - n.tx, p.ty - n.ty) - Math.hypot(q.tx - n.tx, q.ty - n.ty))
+            .slice(0, 2)
+            .forEach((m) => link(n, m, TEAL, 0.6, 1.2));
+        });
+        link(anchors[g], anchors[(g + 1) % groups.length], "#b9e3ec", 0.26, 1);
+      });
+      const spokes = anchors.map((n) => {
+        const len = Math.hypot(n.tx - CX, n.ty - CY);
+        return { el: make("line", { x1: CX, y1: CY, x2: n.tx, y2: n.ty, stroke: AMBER, "stroke-width": 1.3, opacity: 0.7, "stroke-dasharray": len }, $("net-edges")), len };
+      });
+
+      nodes.forEach((n) => {
+        n.el = make("circle", { cx: n.gx, cy: n.gy, r: 0, fill: GRID }, $("nodes"));
+      });
+
+      const labelEls = groups.map((name, g) => {
+        const el = make("text", { x: centers[g].x, y: centers[g].y + 54, opacity: 0 }, $("labels"));
+        el.textContent = name;
+        return el;
+      });
+
+      // Signals leave the AI core, reach one group, then pass on to the next.
+      const signals = [];
+      for (let k = 0; k < groups.length; k++) {
+        for (let rep = 0; rep < 3; rep++) {
+          const start = 5 + k * 0.33 + rep * 1.5;
+          signals.push({
+            el: make("circle", { cx: CX, cy: CY, r: 3.2, fill: (k + rep) % 2 ? "#e8f1f2" : AMBER, opacity: 0 }, $("signals")),
+            start,
+            a: anchors[(k + rep * 2) % groups.length],
+            b: anchors[(k + rep * 2 + 1) % groups.length],
           });
-        });
-        pts.forEach((p) => {
-          const r = 3 + rand() * 2.6;
-          const el = make("circle", { cx: p.x, cy: p.y, r: 0, fill: color }, nodesG);
-          nodeEls.push({ el, r, lead: i === 0 });
-        });
-      });
-
-      const signalEls = [];
-      for (let k = 0; k < 6; k++) {
-        signalEls.push(make("circle", { cx: centers[0].x, cy: centers[0].y, r: 3.2, fill: k % 2 ? "#e8f1f2" : "#f0b45e", opacity: 0 }, signalsG));
+        }
       }
 
-      const nameEl = document.getElementById("name");
-      [..."Ranjan Kumar Patel"].forEach((ch) => {
-        const s = document.createElement("span");
-        s.textContent = ch;
-        nameEl.appendChild(s);
-      });
+      const split = (el, unit) => {
+        const text = el.textContent;
+        el.setAttribute("aria-label", text);
+        el.textContent = "";
+        const parts = unit === "letter" ? [...text] : text.split(/(?<= )/);
+        return parts.map((part) => {
+          const s = document.createElement("span");
+          s.textContent = part;
+          el.appendChild(s);
+          return s;
+        });
+      };
+      $("name").textContent = "Ranjan Kumar Patel";
+      const nameLetters = split($("name"), "letter");
 
       const tl = gsap.timeline({ paused: true });
 
-      // The map draws itself.
-      edgeEls.forEach((el, i) => {
-        const len = Math.hypot(el.x2.baseVal.value - el.x1.baseVal.value, el.y2.baseVal.value - el.y1.baseVal.value);
+      // --- Act 1: the grid draws in and gets scanned -------------------------------
+      tl.fromTo("#dust", { opacity: 0 }, { opacity: 1, duration: 1.2, ease: "power1.out" }, 0);
+      gridEdges.forEach(({ el, order, len }) => {
         el.setAttribute("stroke-dasharray", len);
-        tl.fromTo(el, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, 0.15 + i * 0.016);
+        tl.fromTo(el, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 0.2 + order * 0.045);
+        tl.fromTo(el, { opacity: 0.42 }, { opacity: 0, duration: 0.4, ease: "power2.in", immediateRender: false }, MORPH - 0.1);
       });
-      nodeEls.forEach(({ el, r }, i) => {
-        tl.fromTo(el, { attr: { r: 0 } }, { attr: { r }, duration: 0.5, ease: "back.out(2.4)" }, 0.3 + i * 0.022);
+      nodes.forEach((n) => {
+        tl.fromTo(n.el, { attr: { r: 0 } }, { attr: { r: 2.6 }, duration: 0.4, ease: "back.out(2.2)" }, 0.15 + (n.c + n.r) * 0.045);
+        // The scan bar lights each point as it passes.
+        const hit = 1.25 + ((n.gx - 800) / 420) * 0.95;
+        tl.fromTo(n.el, { attr: { r: 2.6 }, fill: GRID }, { attr: { r: 4.6 }, fill: AMBER, duration: 0.1, ease: "power2.out", immediateRender: false }, hit);
+        tl.fromTo(n.el, { attr: { r: 4.6 }, fill: AMBER }, { attr: { r: 2.6 }, fill: GRID, duration: 0.4, ease: "power2.out", immediateRender: false }, hit + 0.1);
       });
-      // The AI cluster pulses once the map is up.
-      nodeEls
-        .filter((n) => n.lead)
-        .forEach(({ el, r }, i) => {
-          tl.to(el, { attr: { r: r * 1.7 }, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 5 }, 2.2 + i * 0.07);
-        });
-      // Signals travel round the ring from one group to the next.
-      signalEls.forEach((el, k) => {
-        const start = 1.3 + k * 0.28;
-        tl.fromTo(el, { opacity: 0 }, { opacity: 0.95, duration: 0.2 }, start);
-        for (let hop = 0; hop < 5; hop++) {
-          const a = centers[(k + hop) % centers.length];
-          const b = centers[(k + hop + 1) % centers.length];
-          tl.fromTo(
-            el,
-            { attr: { cx: a.x, cy: a.y } },
-            { attr: { cx: b.x, cy: b.y }, duration: 1.45, ease: "power1.inOut", immediateRender: false },
-            start + hop * 1.45,
-          );
-        }
-      });
-      tl.fromTo(
-        "#constellation",
-        { rotation: -4, scale: 0.94, svgOrigin: "1010 210" },
-        { rotation: 5, scale: 1.03, svgOrigin: "1010 210", duration: 10.6, ease: "sine.inOut" },
-        0,
-      );
+      tl.fromTo("#scan", { attr: { x: 800 }, opacity: 0 }, { attr: { x: 1220 }, opacity: 0.9, duration: 0.95, ease: "none" }, 1.25);
+      tl.fromTo("#scan", { opacity: 0.9 }, { opacity: 0, duration: 0.15, ease: "power1.in", immediateRender: false }, 2.2);
 
-      // The name rises letter by letter, then the role.
+      // --- Act 2: the grid rewires into a network around an AI core ----------------
+      nodes.forEach((n) => {
+        tl.fromTo(
+          n.el,
+          { attr: { cx: n.gx, cy: n.gy, r: 2.6 }, fill: GRID },
+          { attr: { cx: n.tx, cy: n.ty, r: n.tr }, fill: TEAL, duration: 1.15, ease: "power3.inOut", immediateRender: false },
+          n.at,
+        );
+      });
+      netEdges.forEach(({ el, a, b, opacity }) => {
+        tl.fromTo(el, { attr: { x1: a.gx, y1: a.gy } }, { attr: { x1: a.tx, y1: a.ty }, duration: 1.15, ease: "power3.inOut" }, a.at);
+        tl.fromTo(el, { attr: { x2: b.gx, y2: b.gy } }, { attr: { x2: b.tx, y2: b.ty }, duration: 1.15, ease: "power3.inOut" }, b.at);
+        tl.fromTo(el, { opacity: 0 }, { opacity, duration: 0.8, ease: "power2.out" }, Math.max(a.at, b.at) + 0.4);
+      });
+      tl.fromTo("#hub", { scale: 0, svgOrigin: `${CX} ${CY}` }, { scale: 1, svgOrigin: `${CX} ${CY}`, duration: 0.7, ease: "back.out(1.6)" }, MORPH + 1.05);
+      tl.fromTo("#hub-ring", { attr: { r: 13 }, opacity: 0.9 }, { attr: { r: 34 }, opacity: 0, duration: 1.3, ease: "power2.out", repeat: 5, repeatDelay: 0.25 }, MORPH + 1.5);
+      spokes.forEach(({ el, len }, i) => {
+        tl.fromTo(el, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.5, ease: "power3.out" }, MORPH + 1.35 + i * 0.06);
+      });
+      labelEls.forEach((el, i) => {
+        tl.fromTo(el, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, MORPH + 1.6 + i * 0.09);
+      });
+      signals.forEach(({ el, start, a, b }) => {
+        tl.fromTo(el, { opacity: 0 }, { opacity: 0.95, duration: 0.12 }, start);
+        tl.fromTo(el, { attr: { cx: CX, cy: CY } }, { attr: { cx: a.tx, cy: a.ty }, duration: 0.75, ease: "power2.inOut" }, start);
+        tl.fromTo(el, { attr: { cx: a.tx, cy: a.ty } }, { attr: { cx: b.tx, cy: b.ty }, duration: 0.85, ease: "power2.inOut", immediateRender: false }, start + 0.75);
+        tl.fromTo(el, { opacity: 0.95 }, { opacity: 0, duration: 0.2, immediateRender: false }, start + 1.5);
+        // The group it reaches answers with a small kick.
+        tl.fromTo(a.el, { attr: { r: a.tr } }, { attr: { r: a.tr * 1.9 }, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, start + 0.7);
+      });
+
+      // --- Type ---------------------------------------------------------------------
+      tl.fromTo("#eyebrow-rule", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0.15);
+      tl.fromTo("#eyebrow-text", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3);
       tl.fromTo(
-        "#name span",
+        nameLetters,
         { yPercent: 115, rotation: 7 },
         { yPercent: 0, rotation: 0, duration: 0.8, ease: "expo.out", stagger: 0.035 },
-        0.3,
+        0.4,
       );
-      tl.fromTo("#role", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 1.25);
+      tl.fromTo("#role", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 1.35);
 
-      // Three lines take turns.
+      // Three lines take turns: words sharpen in one by one, the whole line blurs out.
       [
-        ["#line-lead-text", 2, 2.9],
-        ["#line-build-text", 4.9, 2.7],
-        ["#line-stack-text", 7.6, 2.9],
-      ].forEach(([sel, at, hold]) => {
-        tl.fromTo(sel, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, at);
-        tl.to(sel, { opacity: 0, y: -18, duration: 0.3, ease: "power2.in" }, at + hold - 0.34);
+        ["line-rebuild-text", 2.2, 3.1],
+        ["line-architect-text", 5.3, 3],
+        ["line-edge-text", 8.3, 3.25],
+      ].forEach(([id, at, hold]) => {
+        const words = split($(id), "word");
+        tl.fromTo(
+          words,
+          { opacity: 0, filter: "blur(7px)", y: 10 },
+          { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.34, ease: "power3.out", stagger: 0.075 },
+          at + 0.05,
+        );
+        tl.fromTo(
+          "#" + id,
+          { opacity: 1, filter: "blur(0px)" },
+          { opacity: 0, filter: "blur(8px)", duration: 0.24, ease: "power2.in", immediateRender: false },
+          at + hold - 0.26,
+        );
       });
 
       // Fade to the ground colour so the loop restarts cleanly.
-      tl.fromTo("#fade", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.in" }, 10.16);
+      tl.fromTo("#fade", { opacity: 0 }, { opacity: 1, duration: 0.42, ease: "power1.in" }, 11.55);
 
       window.__timelines["main"] = tl;
       tl.seek(0);

@@ -2,27 +2,61 @@
 
 export const profile = {
   name: "Ranjan Kumar Patel",
-  intro:
-    "I am VP, Technology at Think Talent. I lead the development, DevOps and QA teams. I love building new things, and tech is a part of my life.",
-  about: [
-    "I have been building technology for leadership and talent assessment for more than 15 years. Today I run technology at Think Talent as VP. The development team lead, the DevOps manager and the QA team lead report to me.",
-    "I decide the architecture, set the direction for the teams and own what goes to production. I also stay hands-on. I build full stack solutions: the frontend, the backend, the data and the infrastructure they run on. In the last few years AI has become a big part of that work, and today it is at the centre of the products we build. I am actively involved in it every day, from running models on my own machine to fine-tuning them for a specific job.",
-    "I am not looking for a job. I made this page so that anyone who looks me up can see what I know and what I am working on.",
+  role: "VP & Technology Leader",
+  company: "Think Talent",
+  domain: ["Leadership", "Talent", "Culture"],
+  // The hero cycles through these, one at a time.
+  lines: [
+    "Rebuilding assessment for the AI era",
+    "Systems architect. Transformation driver.",
+    "15 years of domain depth + hands-on AI",
   ],
+  intro:
+    "I'm VP and Technology Leader at Think Talent, an assessment and talent management firm I have helped build over 15 years. Right now that means rebuilding traditional assessment for the AI era.",
+  about: [
+    "I'm VP and Technology Leader at Think Talent. My domain is Leadership, Talent, and Culture, and I have spent 15 years building the technology behind it.",
+    "I lead the technology team that is rebuilding traditional assessment solutions for the AI era. I'm a systems architect and transformation driver, not a pure developer. My work runs across Spring Boot backends, cloud infrastructure, AI-powered assessment workflows, QA automation, and security.",
+    "Our clients are enterprises making high-stakes talent decisions at scale. What we ship has to be right, secure, and explainable.",
+  ],
+  edge: "My edge is the combination: 15 years of assessment domain depth, plus hands-on AI, DevOps, and platform engineering capability. Most people have one side of that.",
   facts: [
-    { label: "Current role", value: "VP, Technology at Think Talent" },
-    { label: "Teams that report to me", value: "Development, DevOps, QA" },
-    { label: "Experience", value: "15+ years" },
-    {
-      label: "Industries I have worked with",
-      value: "Banking and insurance, energy, manufacturing, consumer brands",
-    },
+    { label: "Current role", value: "VP & Technology Leader, Think Talent" },
+    { label: "Domain", value: "Leadership, Talent, Culture" },
+    { label: "Experience", value: "15 years" },
+    { label: "Clients", value: "Enterprise-scale, high-stakes talent decisions" },
   ],
   links: {
     linkedin: "https://www.linkedin.com/in/ranjankumarpatel",
     github: "https://github.com/ranjankumarpatel",
     company: "http://thinktalent.co",
   },
+};
+
+export const shift = {
+  title: "From fixed forms to an AI-native network",
+  text: [
+    "A traditional assessment is a grid: fixed questions, fixed scoring, one report at the end. It works, but it cannot adapt to the person in front of it.",
+    "We are rewiring that grid into a connected system with AI at the centre. The assessment methods stay. What changes is everything around them: the backend, the cloud, the testing and the security all have to work as one platform.",
+  ],
+};
+
+// Combined numbers across the private organisations I work in. No names, only totals.
+export const github = {
+  stats: [
+    { label: "Organisations", value: 5, suffix: "" },
+    { label: "Repositories", value: 260, suffix: "+" },
+    { label: "Active in the last year", value: 190, suffix: "+" },
+    { label: "Contributions in the last year", value: 3100, suffix: "+" },
+  ],
+  languages: [
+    { name: "Web UI (HTML, CSS)", count: 84, color: "#b9e3ec" },
+    { name: "JavaScript and TypeScript", count: 55, color: "#3fb8d1" },
+    { name: "Python", count: 43, color: "#f0b45e" },
+    { name: "Java", count: 24, color: "#e8866a" },
+    { name: "Scala", count: 13, color: "#9aa8ff" },
+    { name: "Terraform", count: 4, color: "#7fd6b0" },
+    { name: "Config, docs and other", count: 44, color: "#5f8792" },
+  ],
 };
 
 export const leading = [
@@ -166,17 +200,21 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
-export const building = [
+export const priorities = [
   {
-    title: "AI in assessment",
-    text: "Rebuilding our core assessment products around what AI models can do today. Adding a chatbot on top of the old flow was never going to be enough.",
+    title: "Redefine assessment in the AI era",
+    text: "Turning Think Talent's core solutions into AI-native products. A chatbot bolted onto the old flow does not count.",
   },
   {
-    title: "AI for enterprise talent teams",
-    text: "Taking 15 years of assessment methods and turning them into solutions a large company can start using quickly.",
+    title: "AI transformation for enterprise",
+    text: "Packaging 15 years of methodology and platform capability into an offer a large company can adopt end to end.",
   },
   {
-    title: "A team that runs without me",
-    text: "Setting up onboarding, delivery and QA so the team can take a project from start to finish on its own.",
+    title: "Delivery that scales without me",
+    text: "Systematising onboarding, execution and QA so the team runs projects end to end. My part becomes strategic, not operational.",
+  },
+  {
+    title: "Thought leadership at AI × Talent",
+    text: "Specific, credible insight from someone who has actually built and deployed these systems.",
   },
 ];
