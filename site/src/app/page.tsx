@@ -1,5 +1,4 @@
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
 import {
   CardGrid,
   CountUp,
@@ -9,14 +8,17 @@ import {
   ScrollProgress,
 } from "@/components/Motion";
 import SkillField from "@/components/SkillField";
+import RepoGalaxy from "@/components/RepoGalaxy";
+import Shift, { ScrollLitText } from "@/components/Shift";
 import Skills from "@/components/Skills";
-import { building, leading, profile } from "@/content";
+import { leading, priorities, profile } from "@/content";
 
 const nav = [
   { href: "#about", label: "About" },
   { href: "#leading", label: "What I lead" },
   { href: "#skills", label: "Skills" },
-  { href: "#building", label: "What I am building" },
+  { href: "#priorities", label: "Priorities" },
+  { href: "#github", label: "GitHub" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -53,8 +55,6 @@ export default function Home() {
         <div id="top">
           <Hero />
         </div>
-
-        <Marquee />
 
         <main className="mx-auto max-w-6xl px-6 md:px-10">
           <section
@@ -93,6 +93,26 @@ export default function Home() {
             </FadeUp>
           </section>
 
+          <section aria-label="My edge" className="pb-24 md:pb-32">
+            <ScrollLitText
+              text={profile.edge}
+              className="max-w-[22ch] font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:max-w-[26ch] md:text-6xl"
+            />
+          </section>
+
+          <section
+            id="shift"
+            aria-labelledby="shift-title"
+            className="pb-24 md:pb-32"
+          >
+            <RevealText
+              id="shift-title"
+              text="What is changing"
+              className={`${heading} mb-12`}
+            />
+            <Shift />
+          </section>
+
           <section
             id="leading"
             aria-labelledby="leading-title"
@@ -119,16 +139,37 @@ export default function Home() {
           </section>
 
           <section
-            id="building"
-            aria-labelledby="building-title"
+            id="priorities"
+            aria-labelledby="priorities-title"
             className="py-24 md:py-32"
           >
             <RevealText
-              id="building-title"
-              text="What I am building"
+              id="priorities-title"
+              text="What I am working towards"
               className={heading}
             />
-            <CardGrid items={building} columns={3} />
+            <CardGrid items={priorities} columns={2} />
+          </section>
+
+          <section
+            id="github"
+            aria-labelledby="github-title"
+            className="pb-24 md:pb-32"
+          >
+            <RevealText
+              id="github-title"
+              text="The work you cannot see on GitHub"
+              className={heading}
+            />
+            <FadeUp delay={0.1}>
+              <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ink/85">
+                Almost everything I build lives in private organisation
+                repositories, so my public profile undercounts it. These are the
+                combined totals. Each point in the galaxy is one repository,
+                coloured by its main language.
+              </p>
+            </FadeUp>
+            <RepoGalaxy />
           </section>
         </main>
 

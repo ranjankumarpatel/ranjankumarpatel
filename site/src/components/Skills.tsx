@@ -12,7 +12,7 @@ const chip = {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { type: "spring" as const, stiffness: 320, damping: 22 },
+    transition: { type: "spring" as const, stiffness: 320, damping: 36 },
   },
 };
 
